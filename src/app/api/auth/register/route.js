@@ -23,6 +23,8 @@ export async function POST(request) {
     return NextResponse.json({ success: true, token: createToken(user._id), user: toSafeUser(user) }, { status: 201 });
   } catch (error) {
     console.error('Registration failed:', error);
-    return NextResponse.json({ message: error.code === 11000 ? 'Email already exists.' : 'Unable to create account.' }, { status: 500 });
+    if (error.code === 11000) return NextResponse.json({ message: 'Email already exists.' }, { status: 409 });
+    if (error.name === 'ValidationError') return NextResponse.json({ message: error.message }, { status: 400 });
+    return NextResponse.json({ message: 'Unable to create account.' }, { status: 500 });
   }
 }

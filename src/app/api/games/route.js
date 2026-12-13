@@ -4,6 +4,8 @@ import Game from '@/models/Game';
 
 export const runtime = 'nodejs';
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 export async function GET(request) {
   try {
     await connectDB();
@@ -11,12 +13,17 @@ export async function GET(request) {
     const filter = { active: true };
     const category = searchParams.get('category');
     const search = searchParams.get('search');
-    if (category && category.toLowerCase() !== 'all') filter.category = new RegExp('^' + category.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$', 'i');
-    if (search) filter.$or = [
-      { title: { $regex: search, $options: 'i' } },
-      { description: { $regex: search, $options: 'i' } },
-      { category: { $regex: search, $options: 'i' } },
-    ];
+    if (category && category.toLowerCase() !== 'all') {
+      filter.category = new RegExp('^' + escapeRegex(category) + '$', 'i');
+    }
+    if (search?.trim()) {
+      const safeSearch = escapeRegex(search.trim().slice(0, 100));
+      filter.$or = [
+        { title: { $regex: safeSearch, $options: 'i' } },
+        { description: { $regex: safeSearch, $options: 'i' } },
+        { category: { $regex: safeSearch, $options: 'i' } },
+      ];
+    }
     const games = await Game.find(filter).sort({ createdAt: -1 }).lean();
     return NextResponse.json({ success: true, games });
   } catch (error) {
