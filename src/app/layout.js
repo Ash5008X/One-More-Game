@@ -1,20 +1,11 @@
-'use client';
-
 import './globals.css';
-import { BrowserRouter } from 'react-router-dom';
-import { AuthProvider } from '@/legacy/context/AuthContext';
-import App from '@/legacy/App';
+import Providers from '@/components/Providers';
 
-export default function RootLayout() {
-  return (
-    <html lang="en">
-      <body>
-        <AuthProvider>
-          <BrowserRouter>
-            <App />
-          </BrowserRouter>
-        </AuthProvider>
-      </body>
-    </html>
-  );
+export const metadata = {
+  title: 'One More Game',
+  description: 'Play, compete, and discover your next favourite game.',
+};
+
+export default function RootLayout({ children }) {
+  return <html lang="en"><body><Providers>{children}</Providers></body></html>;
 }

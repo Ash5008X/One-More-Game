@@ -11,13 +11,13 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const loadUser = useCallback(async (activeToken) => {
+  const loadUser = useCallback(async () => {
+    const activeToken = localStorage.getItem('token');
     if (!activeToken) { setLoading(false); return; }
     try {
-      setLoading(true);
       const data = await fetchApi('/auth/me');
       setUser(data.user);
-    } catch (err) {
+    } catch {
       localStorage.removeItem('token');
       setToken(null);
       setUser(null);
@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
     setToken(storedToken);
-    if (storedToken) loadUser(storedToken);
+    if (storedToken) loadUser();
     else setLoading(false);
   }, [loadUser]);
 
