@@ -1,6 +1,6 @@
 # 🎮 One More Game
 
-One More Game is a browser-based gaming platform built with the MERN Stack and Unity WebGL, designed to bring together casual and competitive games in one place.
+One More Game is a browser-based gaming platform built with **Next.js 16 (App Router)**, **React 19**, **MongoDB / Mongoose**, and **Unity WebGL**, designed to bring together casual and competitive games in one place.
 
 Instead of downloading individual games, players can instantly launch games in their browser, compete with friends, climb leaderboards, unlock achievements, and build a personal game library.
 
@@ -16,38 +16,17 @@ Instead of downloading individual games, players can instantly launch games in t
 - 🔍 Discover new games
 - 👥 Friend system
 - 🔔 Notifications
-- ⚡ Real-time multiplayer with Socket.IO
+- 🔐 JWT Authentication with MongoDB & Mongoose
 
 ---
 
 ## 🛠 Tech Stack
 
-### Frontend
-
-- React
-- Vite
-- React Router
-- CSS
-
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-
-### Game Engine
-
-- Unity WebGL
-
-### Real-Time Communication
-
-- Socket.IO
-
-### Authentication
-
-- JWT
-- Google OAuth Account Linking
+- **Framework:** Next.js 16 (App Router, JavaScript)
+- **UI:** React 19 + CSS
+- **Database:** MongoDB + Mongoose
+- **Authentication:** JWT (`jsonwebtoken`) + `bcryptjs`
+- **Game Engine:** Unity WebGL (`games/Chessmate`)
 
 ---
 
@@ -55,51 +34,78 @@ Instead of downloading individual games, players can instantly launch games in t
 
 ```text
 one-more-game/
-│
-├── client/
-├── server/
-├── README.md
-├── package.json
-└── .gitignore
+├── games/
+│   └── Chessmate/            # Unity WebGL source project
+├── public/
+│   ├── images/               # Game & UI artwork
+│   ├── logos/                # Brand logos
+│   ├── favicon.svg
+│   └── icons.svg
+├── src/
+│   ├── app/
+│   │   ├── layout.js
+│   │   ├── page.js           # Home (/)
+│   │   ├── globals.css
+│   │   ├── auth/page.js      # Auth (/auth)
+│   │   ├── dashboard/page.js # Dashboard (/dashboard)
+│   │   ├── discover/page.js  # Discover (/discover)
+│   │   ├── library/page.js   # Library (/library)
+│   │   ├── leaderboards/page.js # Leaderboards (/leaderboards)
+│   │   ├── achievements/page.js # Achievements (/achievements)
+│   │   └── api/
+│   │       ├── health/route.js
+│   │       └── auth/
+│   │           ├── login/route.js
+│   │           ├── register/route.js
+│   │           └── me/route.js
+│   ├── components/
+│   ├── context/
+│   ├── hooks/
+│   ├── lib/
+│   ├── models/
+│   ├── services/
+│   └── utils/
+├── .env.example
+├── eslint.config.mjs
+├── jsconfig.json
+├── next.config.js
+└── package.json
 ```
 
 ---
 
 ## 🚀 Getting Started
 
-Clone the repository
-
-```bash
-git clone <repository-url>
-```
-
-Install dependencies
+1. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-Start the backend
+2. **Configure environment variables**
+
+Copy `.env.example` to `.env.local` (or `.env`) and fill in your values:
+
+```env
+MONGO_URI=mongodb://localhost:27017/one-more-game
+JWT_SECRET=replace-with-your-jwt-secret
+NEXT_PUBLIC_API_URL=/api
+NODE_ENV=development
+```
+
+3. **Run the development server**
 
 ```bash
-cd server
 npm run dev
 ```
 
-Start the frontend
+4. **Lint, build, and start production server**
 
 ```bash
-cd client
-npm run dev
+npm run lint
+npm run build
+npm start
 ```
-
----
-
-## 🎯 Vision
-
-One More Game aims to become a modern browser gaming platform where users can instantly play games, compete with others, and discover new experiences without downloads or complicated setup.
-
-The platform focuses on accessibility, replayability, and social interaction while maintaining a clean and immersive gaming experience.
 
 ---
 

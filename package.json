@@ -1,0 +1,27 @@
+{
+  "name": "one-more-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "One More Game — Browser-based gaming platform built with Next.js 16, React 19, MongoDB, and Mongoose",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "mongodb": "^7.5.0",
+    "mongoose": "^9.7.4",
+    "next": "^16.5.1",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "eslint": "^10.6.0",
+    "eslint-config-next": "^16.5.1",
+    "globals": "^17.7.0"
+  }
+}
