@@ -28,6 +28,8 @@ export function toSafeUser(user) {
     email: user.email,
     avatar: user.avatar,
     bio: user.bio,
+    provider: user.provider,
+    stats: user.stats,
     settings: user.settings,
     lastSeen: user.lastSeen,
     createdAt: user.createdAt,
