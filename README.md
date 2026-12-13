@@ -1,108 +1,30 @@
-# 🎮 One More Game
+# One More Game
 
-One More Game is a browser-based gaming platform built with the MERN Stack and Unity WebGL, designed to bring together casual and competitive games in one place.
+One More Game is being migrated from a separate Vite/Express setup to a unified Next.js App Router application.
 
-Instead of downloading individual games, players can instantly launch games in their browser, compete with friends, climb leaderboards, unlock achievements, and build a personal game library.
+## Stack
 
----
+- Next.js 16.5.1 (App Router)
+- React 19
+- JavaScript
+- MongoDB + Mongoose
+- JWT authentication
+- Existing React UI and CSS retained during the migration
 
-## ✨ Features
+## Getting started
 
-- 🎮 Browser-based games powered by Unity WebGL
-- 🌍 Single-player and multiplayer experiences
-- 🏆 Game-specific leaderboards
-- 🏅 Achievement system
-- 📚 Personal game library
-- 🔍 Discover new games
-- 👥 Friend system
-- 🔔 Notifications
-- ⚡ Real-time multiplayer with Socket.IO
+1. Copy `.env.example` to `.env.local`.
+2. Set `MONGO_URI` and `JWT_SECRET`.
+3. Install dependencies with `npm install`.
+4. Start the development server with `npm run dev`.
 
----
+The application runs at http://localhost:3000.
 
-## 🛠 Tech Stack
+## Migration notes
 
-### Frontend
-
-- React
-- Vite
-- React Router
-- CSS
-
-### Backend
-
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-
-### Game Engine
-
-- Unity WebGL
-
-### Real-Time Communication
-
-- Socket.IO
-
-### Authentication
-
-- JWT
-- Google OAuth Account Linking
-
----
-
-## 📁 Project Structure
-
-```text
-one-more-game/
-│
-├── client/
-├── server/
-├── README.md
-├── package.json
-└── .gitignore
-```
-
----
-
-## 🚀 Getting Started
-
-Clone the repository
-
-```bash
-git clone <repository-url>
-```
-
-Install dependencies
-
-```bash
-npm install
-```
-
-Start the backend
-
-```bash
-cd server
-npm run dev
-```
-
-Start the frontend
-
-```bash
-cd client
-npm run dev
-```
-
----
-
-## 🎯 Vision
-
-One More Game aims to become a modern browser gaming platform where users can instantly play games, compete with others, and discover new experiences without downloads or complicated setup.
-
-The platform focuses on accessibility, replayability, and social interaction while maintaining a clean and immersive gaming experience.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+- The original `client/` and `server/` directories are retained temporarily as a rollback/reference copy while migration is verified.
+- The original frontend source is copied under `src/legacy/` and mounted through App Router pages.
+- Authentication endpoints are implemented as Next.js Route Handlers under `src/app/api/auth/`.
+- Existing MongoDB user schema and password hashing are retained.
+- The repository README advertises Socket.IO multiplayer, but the inspected Express package and server entry point do not contain a Socket.IO dependency or server implementation. Real-time functionality must be located and verified before it can be migrated safely.
+- Unity project files under `games/` are intentionally untouched.
